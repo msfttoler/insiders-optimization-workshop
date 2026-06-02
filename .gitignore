@@ -1,0 +1,16 @@
+# Build artifacts from the deck preview pipeline
+*.pdf
+pg-*.jpg
+pg*-*.jpg
+~$*.pptx
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
