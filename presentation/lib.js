@@ -169,22 +169,19 @@ function slideDivider(pres, opts) {
 
   kicker(s, opts.kicker, false);
 
-  s.addText("CHAPTER " + String(opts.chapter).padStart(2, "0"), {
-    x: 0.7, y: 2.2, w: 6, h: 0.4,
-    fontSize: 11, fontFace: F.MONO, bold: true, charSpacing: 8, color: T.SAGE_DEEP, margin: 0
-  });
-
   // Dynamically scale title for line count so the deck rule never collides.
   const nLines = opts.titleLines.length;
   const titleFont = nLines >= 3 ? 56 : 72;
   const titleH = nLines >= 3 ? 3.6 : 3.0;
-  const ruleY = 2.8 + titleH + 0.15;
+  // Title starts higher now that the redundant "CHAPTER 0X" line is gone.
+  const titleY = 2.3;
+  const ruleY = titleY + titleH + 0.15;
 
   s.addText(opts.titleLines.map((line, i) => ({
     text: line,
     options: { breakLine: i < nLines - 1 }
   })), {
-    x: 0.7, y: 2.8, w: 11.0, h: titleH,
+    x: 0.7, y: titleY, w: 11.0, h: titleH,
     fontSize: titleFont, fontFace: F.DISPLAY, bold: true, color: T.INK,
     margin: 0, valign: "top", lineSpacingMultiple: 0.95
   });

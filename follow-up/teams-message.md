@@ -15,7 +15,7 @@ That was a great session. Here's everything we covered, plus your homework.
 🥉 MOST RE-USABLE: {{third name}}
 
 📦 THE FULL KIT (everything from today):
-   → github.com/msfttoler/insiders-optimization-workshop
+   → https://github.com/msfttoler/insiders-optimization-workshop
 
    Inside you'll find:
    • The CLEAR framework + one-page cheat sheet

@@ -87,7 +87,7 @@ The base timing is 30–45 minutes. Adjust as follows:
 
 A 10-minute setup before going live:
 
-- [ ] **Repo link** ready to paste in chat (`github.com/msfttoler/insiders-optimization-workshop`).
+- [ ] **Repo link** ready to paste in chat (`https://github.com/msfttoler/insiders-optimization-workshop`).
 - [ ] **Bad Prompt Pack** open in second tab.
 - [ ] **Live demo tool** logged in (Copilot Chat / Playground / etc.).
 - [ ] **Diff** preloaded for the live demo.

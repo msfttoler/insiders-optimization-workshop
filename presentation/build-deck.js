@@ -84,7 +84,7 @@ const {
     ...baseLight,
     kicker: "THE BUSINESS CASE",
     titleLines: ["Three reasons", "every bloated prompt loses."],
-    deck: "Optimization is not a 'nice to have' — it is the difference between a pilot and a production system.",
+    deck: "Optimization is not a \u201Cnice to have\u201D — it is the difference between a pilot and a production system.",
     cards: [
       { title: "Cost",    body: "Every token in. Every token out. Multiply by 50,000 developers and 200 calls a day. The bill is real." },
       { title: "Latency", body: "Longer prompts = longer time-to-first-token. Slow agents feel broken — even when they're correct." },
@@ -220,9 +220,9 @@ const {
   slideStatHero(pres, {
     ...baseDark,
     kicker: "SCORING  ·  THREE EQUAL DIMENSIONS",
-    stat: "3×",
+    stat: "1·2·3",
     statLabel: "Token efficiency  ·  Output quality  ·  Clarity & reusability",
-    deck: "Each judged on a 1–5 scale. Highest combined score — or highest audience vote — wins the title of CLEAR Champion.",
+    deck: "Each judged on a 1–5 scale. Fifteen points total. Highest score — or highest audience vote — wins the title of CLEAR Champion.",
     notes: "Tell the room: 'You're not just being clever — you're being useful to the person who reads your prompt next.'"
   });
 
@@ -263,8 +263,7 @@ const {
   // ───────── 18. CLOSING
   slideClosing(pres, {
     ...baseDark,
-    chapter: 6,
-    kicker: "PATTERN 06  ·  CLOSING",
+    kicker: "THANK YOU  ·  NOW GO PROMPT SMARTER",
     titleLines: ["Prompt smarter.", "Spend less.", "Ship better."],
     deck: "Take the kit. Run it locally. Tag #InsidersOptimization with your wins.",
     credits: "Built for GitHub Insiders  ·  Reusable in APAC, EMEA, AMER  ·  Full kit in the repo",

@@ -74,6 +74,27 @@ Three levers — and they all sit in your hands.
 
 ---
 
+## 💸 What this actually costs at scale
+
+Numbers make this real. The table below is **illustrative only** — your real cost will depend on your model and contract — but the *relative* savings hold for any commercial model.
+
+Assume a baseline of **100 wasted tokens per call** (a conservative estimate for a typical "polite paragraph" prompt). Assume a blended cost of **$5 per million input tokens** (a reasonable mid-2026 enterprise rate).
+
+| Org size | Calls / dev / day | Wasted tokens / day | Wasted **annual** spend | After CLEAR (≈60% reduction) |
+|---|---:|---:|---:|---:|
+|       100 devs |  50 |     500,000 |        $912 / yr |    $365 / yr |
+|     1,000 devs |  50 |   5,000,000 |      $9,125 / yr |  $3,650 / yr |
+|    10,000 devs | 100 | 100,000,000 |    $182,500 / yr | $73,000 / yr |
+|    50,000 devs | 200 |   1 billion |  **$1.8M / yr**  | **$730K / yr** |
+
+> The 50,000-dev row is roughly *one large enterprise*. The savings — *just from deleting "please" and "thanks"* — pay a senior engineer's salary every year.
+
+And that's only the **input** side. Optimized prompts also produce shorter outputs, which doubles the savings on the response. Add latency improvements (~30% faster time-to-first-token) and the ROI compounds further.
+
+> 💡 **For facilitators:** swap your audience's headcount and call volume into the table on the fly. The math is `headcount × calls × wasted_tokens × 365 × $price_per_million / 1,000,000`.
+
+---
+
 ## 🎯 The takeaway
 
 You don't need to count tokens. You need to **feel** them.

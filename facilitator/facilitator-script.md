@@ -5,7 +5,8 @@
 ---
 
 ## 🎤 Pre-flight (5 min before start)
-- Drop the repo link in chat: `github.com/msfttoler/insiders-optimization-workshop`
+- Drop the repo link in chat: `https://github.com/msfttoler/insiders-optimization-workshop`
+- *Optional (24h before):* fire the warm-up posts from [`follow-up/pre-session-message.md`](../follow-up/pre-session-message.md) — primes the audience and surfaces real bad prompts you can use live.
 - Have the **Bad Prompt Pack** open in a second tab.
 - Have **Copilot Chat** / **ChatGPT** / **Azure OpenAI Playground** ready — whichever the audience uses most.
 - Music on (low). Camera on. Energy up.
@@ -137,11 +138,16 @@ Use this as a **warm-up** if needed. Read the bad prompt aloud. Ask chat to spot
 **Slide 17 (Takeaways three-up)**
 > *"Three moves. Compound returns."*
 1. Audit your top 3 daily prompts.
-2. Start a shared prompt library.
+2. Start a shared prompt library — **we shipped one for you**: `.github/prompts/` in the repo. Five slash commands. Drop them in any project today.
 3. Teach one person — the kit is in the repo.
 
+**🪞 The recursion reveal (optional, ~30s — *land it if you have time, it's the best laugh of the session*):**
+> *"Oh — one more thing. I should be honest with you. The optimized prompts I just showed you? I didn't write them. I wrote a prompt that wrote them. Then I used CLEAR to optimize that prompt. It's in the repo — `prompts/the-meta-prompt.md`. The framework taught itself."*
+
+*(Pause for the laugh. That's the closer.)*
+
 **Slide 18 (Closing)**
-> *"Prompt smarter. Spend less. Ship better. The whole kit — script, cheat sheet, prompt pack, replication guide — is in the GitHub repo. Tag your wins with #InsidersOptimization."*
+> *"Prompt smarter. Spend less. Ship better. The whole kit — script, cheat sheet, prompt pack, `.prompt.md` library, replication guide, meta-prompt — is in the GitHub repo. Tag your wins with #InsidersOptimization, and PR a champion into our hall of fame."*
 
 > *"Thank you. See you in the next session."*
 
