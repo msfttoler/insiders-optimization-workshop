@@ -64,6 +64,36 @@ Each entry is scored on three 1–5 scales:
 - Audience picks the winner from the top 5 by vote.
 - Total: ~7 minutes.
 
+### 🅲-plus Demo Scorer (best for live facilitation)
+- Facilitator selects the original bad prompt number.
+- Participant saves the rewritten prompt to a file.
+- The scorer compares token reduction and CLEAR structure, then prints a repeatable scorecard.
+
+```bash
+# See available bad prompts
+node tools/score-prompt.mjs --list
+
+# Score a rewrite against Bad Prompt #5
+node tools/score-prompt.mjs --bad 5 --candidate after.md --calls 200 --users 50 --price 5
+```
+
+Use this to pre-filter submissions quickly. It is deterministic and transparent, but it does **not** replace testing the finalist prompts against realistic inputs.
+
+### 🅳 L400 Lab Scoring (best for technical teams)
+- Use after a 60- or 90-minute lab, not during the fast 15-minute challenge.
+- Score the reusable artifact, not just the prompt text.
+- Total: ~15 minutes for readouts and judging.
+
+| Dimension | 1 | 3 | 5 |
+|---|---|---|---|
+| **Prompt contract** | Task is still vague | Inputs and output are mostly clear | Inputs, output schema, constraints, and missing-context behavior are explicit |
+| **Measurement** | No before/after evidence | Token estimate exists but usage assumptions are unclear | Before/after estimate plus usage assumptions and savings calculation |
+| **Eval evidence** | Only one happy-path run | Two runs, limited criteria | Expected and edge inputs scored against explicit pass/fail criteria |
+| **Operational reuse** | One-off prompt | Reusable with edits | Owner, version, library path, review cadence, and retirement path are defined |
+| **Risk control** | May invent or overreach | Some uncertainty handling | Refuses or asks for missing required context; avoids unsupported claims |
+
+**Total possible: 25 points.** Use this for practitioner and L400 formats only. Keep the three-dimension scorecard for fast audience voting.
+
 ---
 
 ## 🧾 Quick scorecard (printable)
@@ -96,3 +126,4 @@ TOTAL: ___ / 15        NOTES: _________________________________
 - For APAC delivery: shorten pitch time to **20 seconds**; voting often runs better in chat-only mode.
 - For EMEA delivery: keep 30-second pitches; audiences enjoy the verbal debate.
 - For AMER delivery: hybrid format (Option C) keeps energy highest.
+- For team reuse: use Option D and capture the winning artifact in the team's prompt library.

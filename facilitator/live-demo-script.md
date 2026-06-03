@@ -93,7 +93,6 @@ When the response streams in, narrate:
 ---
 
 ## 🛑 Teaching moments — pause for engagement
-
 These are the **three places to pause for chat reactions**:
 
 1. **After the BEFORE output:** *"Drop a 1–5 in chat: how useful is this output?"*
@@ -103,7 +102,7 @@ These are the **three places to pause for chat reactions**:
 ---
 
 ## 🎯 If the demo breaks (it happens)
-- **Don't apologize.** Pivot immediately to the pre-recorded screenshot on Slide 10.
+- **Don't apologize.** Pivot immediately to the pre-recorded screenshot on Slide 11.
 - **Stay in character:** *"Sometimes the model has opinions. Here's what we expected."*
 - The slide carries the story even if the live call fails.
 
@@ -113,4 +112,4 @@ These are the **three places to pause for chat reactions**:
 
 - Run the AFTER prompt **twice**, with two different diffs. Show consistency.
 - Save the AFTER prompt to a snippet / `.prompt.md` file. *"This is now part of my library. I never write this from scratch again."*
-- Show the **incident triage** before/after (Slide 11) as a second example if the audience is sharp and the room is hot.
+- Show the **incident triage** before/after (Slide 12) as a second example if the audience is sharp and the room is hot.

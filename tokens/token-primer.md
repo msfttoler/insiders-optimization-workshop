@@ -32,9 +32,9 @@ You pay for **every** token in the prompt **and** every token in the response. W
 > At any commercial rate, that's a real line item.
 
 ### 2. **Latency**
-Longer prompts mean **longer time-to-first-token**. Users perceive slow agents as broken — even when they're correct.
+Longer prompts often mean **longer time-to-first-token**. Users perceive slow agents as broken — even when they're correct.
 
-> Cutting prompt size by 60% can cut perceived response time by **30–50%**.
+> Treat latency as something to measure in your own workflow. Prompt length, model choice, retrieval size, tools, and network path all affect the result.
 
 ### 3. **Quality**
 Models pay attention to what's **emphasized**. Bury the ask in 300 words of preamble and the model loses the plot — it answers the wrong question, or hedges, or invents.
@@ -76,7 +76,7 @@ Three levers — and they all sit in your hands.
 
 ## 💸 What this actually costs at scale
 
-Numbers make this real. The table below is **illustrative only** — your real cost will depend on your model and contract — but the *relative* savings hold for any commercial model.
+Numbers make this real. The table below is **illustrative only** — your real cost will depend on your model and contract. For L300-L400 sessions, use this as the teaching example, then replace it with your team's measured before/after.
 
 Assume a baseline of **100 wasted tokens per call** (a conservative estimate for a typical "polite paragraph" prompt). Assume a blended cost of **$5 per million input tokens** (a reasonable mid-2026 enterprise rate).
 
@@ -92,6 +92,14 @@ Assume a baseline of **100 wasted tokens per call** (a conservative estimate for
 And that's only the **input** side. Optimized prompts also produce shorter outputs, which doubles the savings on the response. Add latency improvements (~30% faster time-to-first-token) and the ROI compounds further.
 
 > 💡 **For facilitators:** swap your audience's headcount and call volume into the table on the fly. The math is `headcount × calls × wasted_tokens × 365 × $price_per_million / 1,000,000`.
+
+You can also estimate a local before/after with the included utility:
+
+```bash
+node tools/token-budget.mjs before.md after.md --calls 200 --users 50 --price 5
+```
+
+The utility is dependency-free and intentionally transparent. Use provider-specific tokenizers for production cost modeling.
 
 ---
 

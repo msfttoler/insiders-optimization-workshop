@@ -2,19 +2,19 @@
 
 # Prompt Smarter, Spend Less
 
-### The AI Optimization Challenge — a GitHub Insiders Workshop
+### The AI Optimization Challenge — a GitHub Insiders L300-L400 Workshop
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-D9A441.svg?style=flat-square)](LICENSE)
-[![Workshop: 30–45 min](https://img.shields.io/badge/Workshop-30--45%20min-7FA37E?style=flat-square)](facilitator/facilitator-script.md)
+[![Workshop: 45–90 min](https://img.shields.io/badge/Workshop-45--90%20min-7FA37E?style=flat-square)](facilitator/facilitator-script.md)
 [![Framework: CLEAR](https://img.shields.io/badge/Framework-CLEAR-0B1726?style=flat-square)](framework/CLEAR-framework.md)
 [![Built with: Insiders Template](https://img.shields.io/badge/Built%20with-Insiders%20Template-C6604E?style=flat-square)](presentation/lib.js)
 [![PRs: Welcome](https://img.shields.io/badge/PRs-Welcome-D9A441?style=flat-square)](CONTRIBUTING.md)
 
 <img src="assets/cover.jpg" alt="Workshop cover slide" width="780">
 
-**A 30–45 minute live session that teaches participants to optimize prompts for *cost*, *latency*, and *quality* — using a memorable framework (CLEAR), a live demo, and a hands-on challenge with audience voting.**
+**A reusable Insiders enablement kit that teaches teams to optimize AI prompts for *cost*, *latency*, *quality*, and operational reuse — using CLEAR, live measurement, evaluation criteria, and a hands-on optimization lab.**
 
-*Built on the Insiders deck template. Designed to be **fun**, **impactful**, and **globally reusable** with minimal customization.*
+*Built on the Insiders deck template. Designed for CSA-led L300-L400 sessions, then reusable by Insiders with their own engineering teams.*
 
 </div>
 
@@ -25,10 +25,11 @@
 | | |
 |---|---|
 | **Format** | Live workshop + competition |
-| **Duration** | 30–45 minutes |
-| **Audience** | Any developer / dev-adjacent role using AI assistants |
+| **Duration** | 45-minute core, 60-minute practitioner, or 90-minute L400 lab |
+| **Level** | L300-L400 for senior practitioners, tech leads, platform teams, and AI champions |
+| **Audience** | Developers, architects, SREs, PMs, CSAs, and team leads using AI assistants in real workflows |
 | **Tools required** | None beyond an AI assistant the audience already uses |
-| **Reusability** | Run in any region with the facilitator-card swap |
+| **Reusability** | Run as an Insiders session, then reuse with a team rollout kit and prompt-library operating model |
 
 ---
 
@@ -69,6 +70,14 @@ insiders-optimization-workshop/
 ├── tokens/
 │   └── token-primer.md                   ← Plain-language explainer + $-per-year calculator
 │
+├── labs/
+│   ├── l400-optimization-lab.md          ← 90-min advanced lab: measure, eval, operationalize
+│   └── team-rollout-kit.md               ← How Insiders reuse this with their teams
+│
+├── tools/
+│   ├── token-budget.mjs                  ← Dependency-free before/after token budget utility
+│   └── score-prompt.mjs                  ← Pick a bad prompt and score a rewrite
+│
 ├── apac/
 │   └── replication-guide.md              ← Run it in any region
 │
@@ -90,10 +99,23 @@ insiders-optimization-workshop/
 
 ## 🚀 Run the session in 4 steps
 
-1. **Open the deck** → `presentation/Prompt-Smarter-Spend-Less.pptx`
-2. **Read the script** → `facilitator/facilitator-script.md` (~10 min prep)
-3. **Pre-flight checklist** → `apac/replication-guide.md#pre-flight-checklist`
-4. **Go live.** Use the script. Hit the timing marks. Have fun.
+1. **Pick the depth** → 45-minute core, 60-minute practitioner, or 90-minute L400 lab.
+2. **Open the deck** → `presentation/Prompt-Smarter-Spend-Less.pptx`
+3. **Read the script** → `facilitator/facilitator-script.md` and the matching lab guide.
+4. **Go live.** Capture a before/after prompt, token estimate, eval notes, and reuse plan.
+
+| Format | Use when | Primary artifact |
+|---|---|---|
+| **45-min core** | Large Insiders call or awareness event | CLEAR rewrite + audience vote |
+| **60-min practitioner** | Team lunch-and-learn or engineering community | Reusable `.prompt.md` candidate |
+| **90-min L400 lab** | CSA/customer workshop, platform team, AI champions | Measured prompt asset + eval notes + rollout plan |
+
+For live scoring:
+
+```bash
+node tools/score-prompt.mjs --list
+node tools/score-prompt.mjs --bad 5 --candidate after.md --calls 200 --users 50 --price 5
+```
 
 ---
 
@@ -123,6 +145,21 @@ Full detail: [`framework/CLEAR-framework.md`](framework/CLEAR-framework.md)
 
 ---
 
+## 🧪 L300-L400 depth model
+
+CLEAR is the entry point. The advanced session adds engineering discipline around it:
+
+| Discipline | What participants do |
+|---|---|
+| **Measurement** | Estimate before/after tokens and model annualized impact for their own workflow |
+| **Prompt contracts** | Specify required inputs, output schema, constraints, and missing-context behavior |
+| **Evaluation** | Test expected and edge inputs against explicit pass/fail criteria |
+| **Operationalization** | Promote the prompt into a shared library with owner, version, review cadence, and retirement path |
+
+Start here for the advanced format: [`labs/l400-optimization-lab.md`](labs/l400-optimization-lab.md)
+
+---
+
 ## 🌍 Replicating in APAC / EMEA / AMER
 
 The kit is built to travel. See [`apac/replication-guide.md`](apac/replication-guide.md) for:
@@ -130,6 +167,8 @@ The kit is built to travel. See [`apac/replication-guide.md`](apac/replication-g
 - What to keep (framework, prompts, scoring, deck chrome)
 - Regional facilitation styles + timing variants
 - Optional localization
+
+For team-level reuse, use [`labs/team-rollout-kit.md`](labs/team-rollout-kit.md). It includes roles, prep, a 30-day adoption plan, and a prompt-library operating model.
 
 ---
 
