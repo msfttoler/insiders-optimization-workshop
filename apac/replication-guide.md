@@ -1,7 +1,7 @@
-# APAC Replication Guide
-### Running this session in any region with minimal customization
+# Replication Guide
+### Running this session in any region or team with minimal customization
 
-This kit is designed to travel. The framework, the prompts, and the scoring system all work in any language and any region. Here's how to deliver it.
+This kit is designed to travel. The framework, prompts, scoring system, L400 lab, and team rollout model work across regions and inside individual engineering teams. Here's how to deliver it.
 
 ---
 
@@ -14,6 +14,8 @@ These assets need **zero changes** for any region:
 - The **Optimized examples** (`prompts/optimized-examples.md`) — facilitator reference.
 - The **Scoring rubric** (`competition/scoring.md`) — universally applicable.
 - The **Token primer** (`tokens/token-primer.md`) — plain-language, region-neutral.
+- The **L400 lab** (`labs/l400-optimization-lab.md`) — deeper technical format for senior teams.
+- The **Team rollout kit** (`labs/team-rollout-kit.md`) — adoption model for Insiders to reuse internally.
 - The **Presentation deck** (`presentation/Prompt-Smarter-Spend-Less.pptx`) — Insiders template, ready to project.
 
 ---
@@ -50,13 +52,14 @@ Keep the *same* CLEAR-mappable issues (verbosity, no structure, no constraints).
 
 ## ⏱ Timing adjustments
 
-The base timing is 30–45 minutes. Adjust as follows:
+The base timing is 45 minutes, with a 60-minute practitioner option and a 90-minute L400 lab. Adjust as follows:
 
 | Audience | Format | Suggested timing |
 |---|---|---|
 | **Large global Insiders call** | 45 min | As specified |
 | **APAC regional call** | 30 min | Cut Slide 11 (2nd before/after). Shorten challenge to 10 min. Keep voting. |
 | **Internal team workshop** | 60 min | Keep all slides. Extend challenge to 25 min. Do a group debrief after voting. |
+| **L400 technical lab** | 90 min | Use the L400 lab guide. Require token budget, eval notes, and adoption plan. |
 | **Lightning version** | 15 min | Cover/Stat/CLEAR/one Before-After/one CTA. No challenge. |
 
 ---
@@ -95,6 +98,21 @@ A 10-minute setup before going live:
 - [ ] **Music** queued (optional but recommended for the challenge block).
 - [ ] **Timer** ready (visible to the room if possible).
 - [ ] **Backup**: screenshots of the demo output saved locally, in case the live call fails.
+- [ ] **Advanced option**: before/after prompt files ready for `node tools/token-budget.mjs`.
+
+---
+
+## 👥 Reuse with an Insider's team
+
+When an Insider wants to run this with their own team, shift the promise from "learn the framework" to "promote one measured prompt asset."
+
+1. Pick one high-frequency team workflow.
+2. Bring the real prompt and two realistic inputs.
+3. Run the 60- or 90-minute format from [`../labs/l400-optimization-lab.md`](../labs/l400-optimization-lab.md).
+4. Use [`../labs/team-rollout-kit.md`](../labs/team-rollout-kit.md) to assign owner, library path, review cadence, and retirement path.
+5. Share the before/after evidence back to the Insiders channel.
+
+The team run is successful only if an old prompt is retired or a new reusable prompt is promoted.
 
 ---
 
@@ -119,5 +137,6 @@ After your delivery, post to the **#insiders** channel with:
 - The **winning prompt** (with the author's permission)
 - Any **new bad prompt** worth adding to the global pack
 - One sentence of feedback for the next facilitator
+- For team runs: the measured before/after and prompt-library path
 
 Compounding the kit across regions is how this becomes a permanent asset, not a one-time event.

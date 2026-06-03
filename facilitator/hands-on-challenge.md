@@ -1,7 +1,7 @@
 # Hands-On Challenge — Participant Guide
 ### Prompt Smarter, Spend Less
 
-Welcome to **The AI Optimization Challenge**. In the next 15 minutes you will rewrite a real-world bad prompt and see — in front of your peers — how much sharper, cheaper, and better it gets.
+Welcome to **The AI Optimization Challenge**. In the core challenge, you will rewrite a real-world bad prompt and see how much sharper, cheaper, and better it gets. In the advanced path, you will turn that rewrite into a reusable prompt asset your team can adopt.
 
 No setup. No special tools. Any AI assistant you already use will do.
 
@@ -9,11 +9,22 @@ No setup. No special tools. Any AI assistant you already use will do.
 
 ## ⚡ How it works
 
+### Core challenge (15 minutes)
+
 1. **Pick one prompt** from the [Bad Prompt Pack](../prompts/bad-prompts.md). Any of the fifteen.
 2. **Rewrite it** using the [CLEAR framework](../framework/CLEAR-framework.md). 15 minutes on the clock.
 3. **Test it** in the AI tool you use most (Copilot Chat, ChatGPT, Azure OpenAI, Claude — any of them).
 4. **Submit** your rewrite in the session chat / channel.
 5. **Pitch it** in 30 seconds. The audience votes. The room picks a CLEAR Champion.
+
+### Advanced path (60-90 minutes)
+
+Use the [L400 Optimization Lab](../labs/l400-optimization-lab.md) when your facilitator asks for a production-ready artifact. You will also submit:
+
+1. **Prompt contract** — inputs, output schema, constraints, and missing-context behavior.
+2. **Token budget** — estimated before/after tokens and expected usage.
+3. **Eval notes** — one expected input, one edge input, and pass/fail observations.
+4. **Adoption plan** — owner, library path, review cadence, and old prompt to retire.
 
 ---
 
@@ -28,6 +39,13 @@ A winning entry has all five of these:
 - ✅ **Re-usable** — anything variable is a `{{placeholder}}`; you'd save this to a library.
 
 If you can read your rewrite aloud in **under 20 seconds**, you're probably in good shape.
+
+For the advanced path, "good" also means:
+
+- ✅ **Measurable** — before/after token estimate is captured.
+- ✅ **Tested** — the prompt handles a normal input and an edge input.
+- ✅ **Operationalized** — the prompt has an owner and a place to live.
+- ✅ **Safe under uncertainty** — it asks for missing required context instead of guessing.
 
 ---
 
@@ -60,6 +78,43 @@ Original prompt #: {{1-15}}
 - {{one line on the structure you added}}
 ```
 
+### L300-L400 submission format
+
+Use this when the room is running the advanced lab:
+
+```markdown
+## L400 CHALLENGE ENTRY — {{team/name}}
+Original prompt #: {{1-15 or team prompt name}}
+
+### Prompt contract
+{{optimized reusable prompt}}
+
+### Measurement
+- Before: {{estimated tokens}}
+- After: {{estimated tokens}}
+- Expected usage: {{users}} users × {{calls/day}} calls/day
+
+### Eval result
+- Expected input: pass / fail — {{one-line note}}
+- Edge input: pass / fail — {{one-line note}}
+
+### Adoption plan
+- Owner: {{person/team}}
+- Library path: {{repo/path}}
+- Review cadence: {{monthly/quarterly}}
+- Retire: {{old prompt/location}}
+```
+
+### Optional live scorecard
+
+If your facilitator enables the demo scorer, save your rewrite to a file and run:
+
+```bash
+node tools/score-prompt.mjs --bad {{prompt_number}} --candidate after.md --calls 200 --users 50 --price 5
+```
+
+The scorecard compares your rewrite against the selected bad prompt and reports token reduction, estimated input savings, and CLEAR checks. Treat it as a fast screen; finalists should still test the prompt against real inputs.
+
 ---
 
 ## 🗣 Your 30-second pitch
@@ -82,7 +137,8 @@ Use whichever lane fits you. There is no "right" lane.
 |---|---|---|
 | 🟢 **Just starting** | "I've used Copilot but never thought about prompts" | Pick prompt **#5** (PR Description), **#10** (Commit Message), or **#15** (Message Rewrite). They have the most obvious bloat. Apply just **L** (Lean) — delete everything that doesn't tell the model what to do. |
 | 🟡 **Comfortable** | "I write prompts every day" | Pick **#2**, **#4**, **#9**, or **#12**. Apply all five CLEAR letters. Add a structured output template. |
-| 🔴 **Advanced** | "I build agents / prompt libraries" | Pick **#3**, **#8**, or **#14**. Add `{{placeholders}}` for every piece of context. Bonus: write the prompt so it asks the user for missing context instead of guessing. |
+| 🔴 **Advanced** | "I build agents / prompt libraries" | Pick **#3**, **#8**, or **#14**. Add `{{placeholders}}` for every piece of context. Write missing-context behavior and test an edge input. |
+| 🟣 **L400** | "I need this to become a team standard" | Bring a real team prompt. Measure before/after tokens, define pass/fail eval criteria, and produce a promotion plan. |
 
 ---
 
